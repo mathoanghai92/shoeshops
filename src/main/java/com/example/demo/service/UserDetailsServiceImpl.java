@@ -3,6 +3,8 @@ package com.example.demo.service;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -17,13 +19,17 @@ import com.example.demo.entity.Account;
 
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService{
-	@Autowired
+
+    private static final Logger logger = LoggerFactory.getLogger(UserDetailsServiceImpl.class);
+
+    @Autowired
     private AccountDAO accountDAO;
  
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        logger.debug("Looking up account for username: {}", username);
         Account account = accountDAO.findAccount(username);
-        System.out.println("Account= " + account);
+        logger.debug("Account lookup result for username {}: {}", username, account != null ? "found" : "not found");
  
         if (account == null) {
             throw new UsernameNotFoundException("User " //

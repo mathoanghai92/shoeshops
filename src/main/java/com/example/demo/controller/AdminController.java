@@ -3,6 +3,8 @@ package com.example.demo.controller;
 import java.util.List;
 
 import org.apache.commons.lang.exception.ExceptionUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -31,6 +33,8 @@ import com.example.demo.validator.ProductFormValidator;
 @Controller
 @Transactional
 public class AdminController {
+
+   private static final Logger logger = LoggerFactory.getLogger(AdminController.class);
  
    @Autowired
    private OrderDAO orderDAO;
@@ -47,7 +51,7 @@ public class AdminController {
       if (target == null) {
          return;
       }
-      System.out.println("Target=" + target);
+      logger.debug("Target={}", target);
  
       if (target.getClass() == ProductForm.class) {
          dataBinder.setValidator(productFormValidator);
@@ -63,12 +67,10 @@ public class AdminController {
  
    @RequestMapping(value = { "/admin/accountInfo" }, method = RequestMethod.GET)
    public String accountInfo(Model model) {
- 
+
       UserDetails userDetails = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-      System.out.println(userDetails.getPassword());
-      System.out.println(userDetails.getUsername());
-      System.out.println(userDetails.isEnabled());
- 
+      logger.info("Account info requested for user {}", userDetails.getUsername());
+
       model.addAttribute("userDetails", userDetails);
       return "accountInfo";
    }

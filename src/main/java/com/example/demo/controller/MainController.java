@@ -5,6 +5,8 @@ import java.io.IOException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,6 +35,8 @@ import com.example.demo.validator.CustomerFormValidator;
 @Controller
 @Transactional
 public class MainController {
+
+   private static final Logger logger = LoggerFactory.getLogger(MainController.class);
  
    @Autowired
    private OrderDAO orderDAO;
@@ -49,7 +53,7 @@ public class MainController {
       if (target == null) {
          return;
       }
-      System.out.println("Target=" + target);
+      logger.debug("Target={}", target);
  
       // Case update quantity in cart
       // (@ModelAttribute("cartForm") @Validated CartInfo cartForm)
